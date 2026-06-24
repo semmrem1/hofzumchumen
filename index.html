@@ -10,6 +10,7 @@
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
 <title>Hof zum Chumen</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,7 +42,7 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; }
-  button { font-family: inherit; cursor: pointer; }
+  button { font-family: inherit; cursor: pointer; color: inherit; -webkit-tap-highlight-color: transparent; }
   img { display: block; max-width: 100%; }
 
   .wrap { width: min(1180px, 100% - 44px); margin-inline: auto; }
@@ -132,9 +133,9 @@
   .card:hover .imgwrap img { transform: scale(1.03); }
   .card .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .card .kind { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .card h3 { font-family: var(--serif); font-size: 27px; line-height: 1; }
+  .card h3 { font-family: var(--serif); font-size: 27px; line-height: 1; color: var(--ink); }
   .card .foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; }
-  .card .price { font-family: var(--mono); font-size: 13px; }
+  .card .price { font-family: var(--mono); font-size: 13px; color: var(--ink); }
   .card .price s { color: var(--muted); }
 
   .tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 100px; }
@@ -298,7 +299,7 @@
     <p class="eyebrow">Altendorf SZ · 860 m ü. M. · Demeter</p>
     <h1 class="serif">Vom Hof. <em>In kleiner Zahl.</em></h1>
     <div class="hero-foot">
-      <p>Edelbrände aus der eigenen Brennerei, Räucherwaren und das Fleisch unserer Jakobschafe. Jede Charge nummeriert, jede Saison neu, immer limitiert.</p>
+      <p>Edelbrände aus der eigenen Brennerei, Räucherwaren und das Fleisch unserer Jakobschafe. Jedes Produkt dann verfügbar, wenn es die Natur zulässt.</p>
       <span class="hero-meta">Charge Frühling 2026</span>
     </div>
   </div>
@@ -328,7 +329,7 @@
       </div>
       <div class="step">
         <span class="n">03</span>
-        <div><h3 class="serif">Bestellen und abholen</h3><p>Bestellung abschicken, auf dem Hof abholen, vor Ort bezahlen. Ist etwas ausverkauft, kommen Sie auf die Warteliste.</p></div>
+        <div><h3 class="serif">Bestellen und erhalten</h3><p>Bestellung abschicken. Auf dem Hof abholen oder schweizweit liefern lassen, mit Lieferung am nächsten Tag. Ist etwas ausverkauft, kommen Sie auf die Warteliste.</p></div>
       </div>
     </div>
   </div>
@@ -761,7 +762,7 @@ window.IMG = {
     foot.innerHTML = `
       <div class="cart-sum"><span>Zwischensumme</span><span class="tot">${CHF(cartTotal())}</span></div>
       <button class="btn btn-full" onclick="renderCheckout()">Zur Bestellung</button>
-      <p class="note">Bezahlung bei Abholung auf dem Hof. Keine Online-Zahlung.</p>`;
+      <p class="note">Bezahlung bei Abholung auf dem Hof oder per Rechnung bei Lieferung. Keine Online-Zahlung.</p>`;
     foot.style.display = 'block';
   }
 
@@ -794,13 +795,13 @@ window.IMG = {
       <p class="note" style="margin:6px 0 8px;">Bezugsart</p>
       <div class="choice">
         <label><input type="radio" name="pickup" value="hof" checked><span>Abholung Hof</span></label>
-        <label><input type="radio" name="pickup" value="markt"><span>Hofmarkt Sa.</span></label>
+        <label><input type="radio" name="pickup" value="lieferung"><span>Lieferung (nächster Tag)</span></label>
       </div>
       <textarea class="field" id="co-note" placeholder="Bemerkung (optional)"></textarea>
       <div id="co-feedback"></div>`;
     foot.innerHTML = `
       <button class="btn btn-full" onclick="placeOrder()">Bestellung verbindlich abschicken</button>
-      <p class="note">Demo: es wird nichts gespeichert oder versendet. Bezahlung bei Abholung.</p>`;
+      <p class="note">Demo: es wird nichts gespeichert oder versendet. Bezahlung bei Abholung oder per Rechnung bei Lieferung.</p>`;
     foot.style.display = 'block';
   }
 
